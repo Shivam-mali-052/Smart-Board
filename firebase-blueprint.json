@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A collaborative room containing whiteboard state, chat, and notes.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "timer": {
+          "type": "object",
+          "properties": {
+            "timeLeft": { "type": "number" },
+            "isRunning": { "type": "boolean" },
+            "lastUpdated": { "type": "string", "format": "date-time" }
+          }
+        }
+      },
+      "required": ["name", "createdAt"]
+    },
+    "Stroke": {
+      "title": "Stroke",
+      "description": "A single drawing stroke on the whiteboard.",
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          }
+        },
+        "color": { "type": "string" },
+        "lineWidth": { "type": "number" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["points", "color", "lineWidth", "userId", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message in the room.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "userId", "userName", "createdAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A sticky note in the room.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "color": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "x", "y", "color", "userId", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user currently in the room.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["Teacher", "Student"] },
+        "lastSeen": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "lastSeen"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "The main room document."
+    },
+    "/rooms/{roomId}/strokes/{strokeId}": {
+      "schema": "Stroke",
+      "description": "Strokes drawn on the whiteboard."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages in the room."
+    },
+    "/rooms/{roomId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Sticky notes in the room."
+    },
+    "/rooms/{roomId}/users/{userId}": {
+      "schema": "User",
+      "description": "Active users in the room."
+    }
+  }
+}

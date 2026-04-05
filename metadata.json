@@ -1,0 +1,5 @@
+{
+  "name": "Collaborative Smart Whiteboard",
+  "description": "A real-time collaborative whiteboard with drawing, chat, sticky notes, and a shared Pomodoro timer.",
+  "requestFramePermissions": ["microphone"]
+}
